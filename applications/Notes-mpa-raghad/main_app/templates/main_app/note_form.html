@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/notes/note-form.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+	<h1>Add Note</h1>
+	<img src="{% static 'images/note1.png' %}" alt="first note" />
+	<img src="{% static 'images/note2.png' %}" alt="second note" />
+	<img src="{% static 'images/note3.png' %}" alt="third note" />
+	<img src="{% static 'images/note4.png' %}" alt="fourth note" />
+</section>
+
+<div style="display: flex; justify-content: center; margin: 2rem 0;">
+	<div style="background: #f8f9fa; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 500px; width: 100%;">
+		<form action="" method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+			{% csrf_token %}
+			
+			<div style="display: flex; flex-direction: column; gap: 0.5rem;">
+				<label for="{{ form.title.id_for_label }}" style="font-weight: 600; color: #333; font-size: 16px;">Title:</label>
+				{{ form.title }}
+			</div>
+			
+			<div style="display: flex; flex-direction: column; gap: 0.5rem;">
+				<label for="{{ form.content.id_for_label }}" style="font-weight: 600; color: #333; font-size: 16px;">Content:</label>
+				{{ form.content }}
+			</div>
+			
+			<div style="display: flex; flex-direction: column; gap: 0.5rem;">
+				<label for="{{ form.theme.id_for_label }}" style="font-weight: 600; color: #333; font-size: 16px;">Theme:</label>
+				{{ form.theme }}
+			</div>
+			
+			<div style="display: flex; justify-content: center; margin-top: 1rem;">
+				<input type="submit" value="Create Note" class="btn submit" style="padding: 12px 24px; font-size: 16px; font-weight: 600;">
+			</div>
+		</form>
+	</div>
+</div>
+
+<style>
+	#{{ form.title.id_for_label }}, #{{ form.content.id_for_label }}, #{{ form.theme.id_for_label }} {
+		padding: 12px;
+		border: 2px solid #ddd;
+		border-radius: 8px;
+		font-size: 16px;
+		font-family: inherit;
+		transition: border-color 0.3s ease;
+	}
+	
+	#{{ form.title.id_for_label }}:focus, #{{ form.content.id_for_label }}:focus, #{{ form.theme.id_for_label }}:focus {
+		outline: none;
+		border-color: #007bff;
+		box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+	}
+	
+	#{{ form.content.id_for_label }} {
+		min-height: 120px;
+		resize: vertical;
+	}
+</style>
+
+{% endblock %}

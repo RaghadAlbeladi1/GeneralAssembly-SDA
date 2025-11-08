@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Edit Task</h1>
+  <p>Note: {{ task.note.title }}</p>
+</section>
+
+<section class="card-container" style="max-width: 600px; margin: 0 auto;">
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="task" value="{{ task.task }}" style="width:100%; padding: 8px;" />
+    <div style="margin-top: 12px; display:flex; gap:8px;">
+      <button type="submit" class="btn submit">Save</button>
+      <a href="{% url 'note-detail' task.note.id %}" class="btn">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+  text-align: center;
+  background-color: #ffffff;
+  padding: 500x 200px
+}
+
+.home-container h1 {
+  font-size: 3.4rem;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.home-container span {
+  color: #0078ff;
+  font-weight: 700;
+}
+
+.tagline {
+  font-size: 1.6rem;
+  color: #555;
+  margin-bottom: 40px;
+  font-style: italic;
+}
+
+.sticky-preview {
+  max-height: 275px
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.sticky-preview img {
+  max-height: 275px;
+  transition: transform 0.3s ease;
+}
+
+
+.sticky-preview img:hover {
+  transform: rotate(-5deg) scale(1.05);
+}

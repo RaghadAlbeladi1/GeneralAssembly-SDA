@@ -1,0 +1,50 @@
+.card-container {
+  padding: 0 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin: 10px;
+}
+
+.card-img-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-img-container img {
+  width: 275px;
+  height: auto;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.card-img-container img:hover {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.card-title {
+  font-size: var(--font-l);
+  margin-top: 10px;
+  text-align: center;
+  color: #222;
+}
+
+.card-content p {
+  text-align: center;
+  font-size: var(--font-reg);
+  color: #555;
+}
+
+.card a {
+  text-decoration: none;
+  color: inherit;
+}
+

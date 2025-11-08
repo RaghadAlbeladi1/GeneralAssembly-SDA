@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/base.css' %}" />
+<link rel="stylesheet" href="{% static 'css/home.css' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="home-container">
+  <div class="welcome-section">
+    <h1>Welcome to <span>Raghad Notes Project</span></h1>
+    <p class="description">Organize your ideas, create checklists, and pin your most important notes. 
+    Choose from beautiful themes and express yourself with reactions!</p>
+    
+  </div>
+
+  {% if not user.is_authenticated %}
+  <section class="login-section">
+    <form action="{% url 'home' %}" method="post" class="login-form">
+      <h2>Login</h2>
+      {% csrf_token %} {{ form.as_p }}
+      <input type="hidden" name="next" value="{{ next }}" />
+      <button type="submit" class="btn submit">Login</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <div class="sticky-preview">
+    <div class="themes-container">
+      <h2>Available Themes</h2>
+      <div class="notes-grid">
+      <div class="note-preview">
+        <img src="{% static 'images/note1.png' %}" alt="Beige Note" />
+        <span>Beige</span>
+      </div>
+      <div class="note-preview">
+        <img src="{% static 'images/note2.png' %}" alt="Orange Note" />
+        <span>Orange</span>
+      </div>
+      <div class="note-preview">
+        <img src="{% static 'images/note3.png' %}" alt="Yellow Note" />
+        <span>Yellow</span>
+      </div>
+      <div class="note-preview">
+        <img src="{% static 'images/note4.png' %}" alt="Light Yellow Note" />
+        <span>Light Yellow</span>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.welcome-section {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.welcome-section h1 {
+  font-size: 3.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.welcome-section h1 span {
+  color: #3498db;
+  font-weight: 800;
+}
+
+.description {
+  font-size: 1.2rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.secondary-btn {
+  background: white;
+  color: #3498db;
+  border: 2px solid #3498db;
+  padding: 10px 22px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background: #3498db;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.login-section {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.login-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-form h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.login-form p {
+  margin-bottom: 1rem;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-weight: 600;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.btn.submit {
+  width: 100%;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.btn.submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.themes-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.sticky-preview h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 0;
+  font-weight: 600;
+  margin-right: 1rem;
+}
+
+.notes-grid {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.note-preview {
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.note-preview:hover {
+  transform: translateY(-5px);
+}
+
+.note-preview img {
+  width: 200px;
+  height: auto;
+  transition: transform 0.3s ease;
+  margin-bottom: 0.5rem;
+}
+
+.note-preview:hover img {
+  transform: rotate(-3deg) scale(1.05);
+}
+
+.note-preview span {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .welcome-section h1 {
+    font-size: 2.5rem;
+  }
+  
+  .themes-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .notes-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .note-preview img {
+    width: 120px;
+  }
+}
+</style>
+{% endblock %}

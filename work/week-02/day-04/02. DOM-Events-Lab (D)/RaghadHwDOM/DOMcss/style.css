@@ -1,0 +1,62 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100vh;
+    width: 100vw;
+    margin: 0;
+    color: rgb(246, 241, 241);
+}
+
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+background: url('../image/backCalc.png');  
+    background-position: center;
+    background-attachment: fixed;
+}
+
+ 
+h1 {margin: 0 0 8px;
+font-weight: 600;}
+
+
+.container { background: #1f1f1f; 
+    padding: 24px;
+    border: radius 10px;
+    box-shadow: 10px rgba(0,0,0,.12);
+}
+
+#screen {
+     width: 260px;
+  min-height: 56px;
+  padding: 10px;
+  border-radius: 6px;
+  background:#77a0dd;
+  color: #ffffff;
+  font-size: 32px;
+  text-align: right;
+  overflow: hidden;
+}
+
+#buttons {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    grid-template-rows: repeat(4, 60px);
+    gap: 8px;
+    justify-content: center;
+}
+
+#buttons > button {
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:(38, 38, 115);
+}
+

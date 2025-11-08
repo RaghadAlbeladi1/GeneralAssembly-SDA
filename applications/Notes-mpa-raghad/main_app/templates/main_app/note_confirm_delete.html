@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/notes/note-delete.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+	<h1>Delete Note</h1>
+	<img src="{% static 'images/note1.png' %}" alt="first note" />
+	<img src="{% static 'images/note2.png' %}" alt="second note" />
+	<img src="{% static 'images/note3.png' %}" alt="third note" />
+	<img src="{% static 'images/note4.png' %}" alt="fourth note" />
+</section>
+
+<h1>Are you sure you want to delete {{ note.title }}?</h1>
+
+<form action="" method="post">
+	{% csrf_token %}
+	<input type="submit" value="Yes - Delete!" class="btn">
+	<a href="{% url 'note-detail' note.id %}">Cancel</a>
+</form>
+
+{% endblock %}

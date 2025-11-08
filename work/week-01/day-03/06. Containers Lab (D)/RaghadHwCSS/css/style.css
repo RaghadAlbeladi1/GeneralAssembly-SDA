@@ -1,0 +1,288 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Helvetica;
+}
+
+
+.main-container {
+    background-color: #2d6a5d;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.vertical-card {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: #f8f8f8;
+    padding: 8px 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.online-status {
+    font-size: 11px;
+    color: #999;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.vertical-card .profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 20px 20px;
+    text-align: center;
+}
+
+.image-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0f0f0;
+}
+
+
+.online-dot {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    background-color: #4CAF50;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+.online-border-glow .profile-image {
+    border: 3px solid #4CAF50;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+}
+
+
+.name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 8px 0;
+}
+
+.rating {
+    margin: 8px 0;
+}
+
+.rating img {
+    height: 16px;
+    width: auto;
+}
+
+.star {
+    color: #FFD700;
+    /* ذهبي لامع */
+    font-size: 16px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.job-title {
+    color: #666;
+    font-size: 14px;
+    margin: 8px 0 0 0;
+    font-weight: normal;
+}
+
+.vertical-card .pricing-section {
+    padding: 15px 20px;
+    border-top: 1px solid #f0f0f0;
+    text-align: center;
+}
+
+.pricing-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.free-time {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.rate {
+    font-size: 12px;
+    color: #666;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+}
+
+.btn {
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    position: relative;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+
+.call-btn {
+    background-color: #4CAF50;
+}
+
+.call-btn:hover {
+    background-color: #45a049;
+}
+
+.chat-btn {
+    background-color: #66BB6A;
+}
+
+.chat-btn:hover {
+    background-color: #5cb660;
+}
+
+.call-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+}
+
+.chat-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 3px;
+}
+
+.horizontal-card {
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+}
+
+.horizontal-card .card-content {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.horizontal-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    width: 100px;
+}
+
+.horizontal-buttons .btn {
+    height: 35px;
+    border-radius: 4px;
+}
+
+.right-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.horizontal-card .name {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+}
+
+.horizontal-card .job-title {
+    margin: 8px 0 10px 0;
+}
+
+.specialties {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 10px 0 15px 0;
+}
+
+.horizontal-card .pricing-text {
+    align-items: flex-start;
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .horizontal-card {
+        width: 95%;
+        max-width: 350px;
+    }
+
+    .horizontal-card .card-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .left-section {
+        order: 1;
+    }
+
+    .right-section {
+        order: 2;
+    }
+
+    .horizontal-card .pricing-text {
+        align-items: center;
+    }
+}

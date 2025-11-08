@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/notes/note-detail.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <section class="note-container">
+    <div class="note-details" style="background-image: url('{% static 'images/' %}{{ note.theme }}.png');">
+      <h1>{{ note.title }}</h1>
+      <p>{{ note.content }}</p>
+    </div>
+    <div class="note-actions">
+      <a href="{% url 'note-update' note.id %}" class="btn">Edit</a>
+      <a href="{% url 'note-delete' note.id %}" class="btn">Delete</a>
+      <form action="{% url 'toggle-pin' note.id %}" method="post" style="display:inline-block;">
+        {% csrf_token %}
+        <button type="submit" class="btn">{% if is_pinned %}Unpin{% else %}Pin{% endif %}</button>
+      </form>
+    </div>
+  </section>
+  <section class="checklist-section">
+    <h2>Checklist</h2>
+
+    <form method="POST" class="add-task-form" style="display: flex; gap: 0.5rem;">
+      {% csrf_token %}
+      {{ form.task }}
+      <button type="submit" class="btn submit">Add</button>
+    </form>
+
+    {% if note.checklist.all %}
+    <div style="display: flex; gap: 0.8rem; margin-top: 10px;">
+      <form action="{% url 'complete-all' note.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn submit">Complete All</button>
+      </form>
+
+      <form action="{% url 'delete-all' note.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn delete">Delete All Tasks</button>
+      </form>
+    </div>
+    {% endif %}        
+
+    {% if note.checklist.all %}
+    <ul style="margin-top: 1rem;">
+      {% for item in note.checklist.all %}
+      <li style="margin-bottom: 8px;">
+        <form method="POST" action="{% url 'toggle-task' item.id %}" style="display: inline;">
+          {% csrf_token %}
+          <button type="submit" class="check-btn">
+            {% if item.completed %}✅{% else %}⬜{% endif %}
+          </button>
+        </form>
+        {% if item.completed %}
+        <s>{{ item.task }}</s>
+        {% else %}
+        {{ item.task }}
+        {% endif %}
+        <a href="{% url 'update-task' item.id %}" style="margin-left: 8px; color: #666; text-decoration: none; font-size: 12px;">Edit</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No tasks added yet.</p>
+    {% endif %}
+
+    <div style="margin-top: 15px;">
+      {% for reaction in reactions %}
+      {% if reaction in note.reactions.all %}
+      <form action="{% url 'remove-reaction' note.id reaction.id %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="reaction-btn active" style="background: none; border: none; font-size: 20px; cursor: pointer; margin: 0 5px;">{{ reaction.emoji }}</button>
+      </form>
+      {% else %}
+      <form action="{% url 'add-reaction' note.id reaction.id %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="reaction-btn" style="background: none; border: none; font-size: 20px; cursor: pointer; margin: 0 5px;">
+          {{ reaction.emoji }}
+          <span class="count" style="font-size: 12px; color: #666;">({{ reaction.count }})</span>
+        </button>
+      </form>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% endblock %}
